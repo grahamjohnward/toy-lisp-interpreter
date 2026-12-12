@@ -1137,7 +1137,7 @@ static void test_print_function()
 static void test_unbound_variable()
 {
     START_OF_TEST("unbound_variable");
-    test_eval_helper("(condition-case e (print x) (unbound-variable (cons 'ohdear e)))", "(ohdear unbound-variable . x)");
+    test_eval_helper("(condition-case e (cons x x) (unbound-variable (cons 'ohdear e)))", "(ohdear unbound-variable . x)");
 }
 
 static void test_plist()

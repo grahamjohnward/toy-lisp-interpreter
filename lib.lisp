@@ -452,3 +452,15 @@
   (%save-image filename))
 
 (defparameter *print-readably* nil)
+
+(defparameter *standard-output* #(stream 1 :write nil :open))
+
+(defun princ (value &optional stream)
+  (when (null stream)
+    (setq stream *standard-output*))
+  (%princ value stream))
+
+(defun print (value &optional stream)
+  (when (null stream)
+    (setq stream *standard-output*))
+  (%print value stream))

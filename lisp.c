@@ -278,8 +278,8 @@ static void init_builtins()
     DEFBUILTIN("read", lisp_read, 0);
     DEFBUILTIN("read1", lisp_read1, 1);
     DEFBUILTIN("read-from-string", read_from_string, 1);
-    DEFBUILTIN("print", print, 1);
-    DEFBUILTIN("princ", princ, 1);
+    DEFBUILTIN("%print", print, 2);
+    DEFBUILTIN("%princ", princ, 2);
     DEFBUILTIN("rplaca", rplaca, 2);
     DEFBUILTIN("rplacd", rplacd, 2);
     DEFBUILTIN("two-arg-plus", plus, 2);
@@ -2393,28 +2393,33 @@ lisp_object_t read_from_string(lisp_object_t string)
     return parse1(&stream);
 }
 
-lisp_object_t print(lisp_object_t obj)
+static void do_write(int fd, char *p, size_t len);
+
+lisp_object_t print(lisp_object_t obj, lisp_object_t stream)
 {
+    int fd = Int(svref(stream, LispInt(1)));
     char *str = print_object(obj);
-    printf("%s\n", str);
-    fflush(stdout);
+    size_t len = strlen(str);
+    do_write(fd, str, len);
+    do_write(fd, "\n", 1);
     free(str);
     return obj;
 }
 
-lisp_object_t princ(lisp_object_t obj)
+lisp_object_t princ(lisp_object_t obj, lisp_object_t stream)
 {
+    int fd = Int(svref(stream, LispInt(1)));
+    char *str;
+    size_t len;
     if (stringp(obj) != NIL) {
-        size_t len;
-        char *str;
         get_string_parts(&obj, &len, &str);
-        printf("%s", str);
+        do_write(fd, str, len);
     } else {
-        char *str = print_object(obj);
-        printf("%s", str);
+        str = print_object(obj);
+        len = strlen(str);
+        do_write(fd, str, len);
         free(str);
     }
-    fflush(stdout);
     return obj;
 }
 

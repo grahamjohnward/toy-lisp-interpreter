@@ -25,6 +25,7 @@
 		    loop
 		      (setq input (read1 in-stream))
 		      (write (compile-toplevel input) out-stream)
+                      (princ "\n" out-stream)
 		      (go loop)))
 	       (end-of-file nil)))))
        (setq files-to-compile (cdr files-to-compile))

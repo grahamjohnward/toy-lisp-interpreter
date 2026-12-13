@@ -77,8 +77,10 @@ static lisp_object_t *check_vector_bounds_get_storage(lisp_object_t vector, lisp
     check_vector(vector);
     struct vector *v = VectorPtr(vector);
     if (index >= v->len) {
-        printf("Index %lu out of bounds for vector (len=%lu)\n", (unsigned long)Int(index), (unsigned long)Int(v->len));
-        raise(sym("vector-bounds"), cons(index, vector));
+        char *buf = alloca(128);
+        sprintf(buf, "Index %lu out of bounds for vector (len=%lu)", (unsigned long)Int(index), (unsigned long)Int(v->len));
+        lisp_object_t errmsg = allocate_string(strlen(buf) + 1, buf);
+        raise(sym("vector-bounds"), cons(errmsg, cons(index, vector)));
     }
     lisp_object_t *storage = (lisp_object_t *)(((char *)v) + sizeof(struct vector));
     return storage;

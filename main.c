@@ -117,7 +117,7 @@ int main(int argc, char **argv)
     if (settings.image)
         init_interpreter_from_image(settings.image);
     else
-        init_interpreter2(settings.heap_size, true);
+        init_interpreter2(settings.heap_size);
 
     lisp_object_t vmboot_sym = sym("%vmboot");
     interp->vm.vm_trace = settings.vm_trace;

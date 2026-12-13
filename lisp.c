@@ -326,19 +326,6 @@ static void init_builtins()
     DEFBUILTIN("%strconcat", string_concat, 2);
     DEFBUILTIN("symbol-name", symbol_name, 1);
     DEFBUILTIN("mod", mod, 2);
-    if (!interp->use_vm) {
-        /* In VM, LOAD comes from boot code */
-        DEFBUILTIN("load", load, 1);
-        DEFBUILTIN("raise", raise, 2);
-        /* In VM, this is a special case in the `call` instruction */
-        DEFBUILTIN("funcall", funcall, FUNCALL_ARITY);
-        /* This is a regular function in the VM */
-        DEFBUILTIN("compile", compile_toplevel, 1);
-        /* Actually need to implement these in the VM somehow */
-        DEFBUILTIN("apply", do_apply, 2);
-        DEFBUILTIN("eval", eval_toplevel, 1);
-        DEFBUILTIN("basic-eval", basic_eval, 1);
-    }
 #undef DEFBUILTIN
 }
 
@@ -445,7 +432,8 @@ void init_interpreter_from_image(char *image)
     assert(sizeof(lisp_object_t) == sizeof(void *));
     interp->return_stack = NULL;
     interp->top_of_stack = get_frame_pointer(2);
-    do_read(fd, (char *)&interp->use_vm, sizeof(int));
+    int ignored;
+    do_read(fd, (char *)&ignored, sizeof(int));
     do_read(fd, (char *)&interp->symbol_table, sizeof(lisp_object_t));
     do_read(fd, (char *)&interp->heap, sizeof(struct lisp_heap));
     /* Copy of original heap containing original pointers */
@@ -504,10 +492,10 @@ void init_interpreter_from_image(char *image)
 
 void init_interpreter(size_t heap_size)
 {
-    init_interpreter2(heap_size, 0);
+    init_interpreter2(heap_size);
 }
 
-void init_interpreter2(size_t heap_size, int use_vm)
+void init_interpreter2(size_t heap_size)
 {
     assert(!interpreter_initialized);
     interp = (struct lisp_interpreter *)malloc(sizeof(struct lisp_interpreter));
@@ -515,7 +503,6 @@ void init_interpreter2(size_t heap_size, int use_vm)
     interp->symbol_table = NIL;
     interp->return_stack = NULL;
     interp->top_of_stack = get_frame_pointer(2);
-    interp->use_vm = use_vm;
     text_stream_init_fd(&interp->ts_stdin, 0);
     lisp_heap_init(&interp->heap, heap_size);
     // Should get this stack size from somewhere
@@ -1731,40 +1718,28 @@ lisp_object_t pop_return_context()
 // Can't use this in the VM, but we do still need a raise() function we can call
 lisp_object_t raise(lisp_object_t sym, lisp_object_t value)
 {
-    if (interp->use_vm) {
-        // So what do we want to do here?
-        // 1.  Restore ALL registers; this is like setjmp/longjmp
-        // 2.  Uh ... that's it?
-        // I suspect this will all be easier if condition-case is inside a lambda:
-        // (condition-case e
-        //    (do-stuff)
-        //   (some-error (do-something-else)))
-        // =>
-        //   (condition-case e
-        //      (funcall #'(lambda ()
-        //        (do-stuff))
-        //     (some-error (do-something-else)))
-        // Then we are always handling the error a step up the stack from where it is thrown
+    // So what do we want to do here?
+    // 1.  Restore ALL registers; this is like setjmp/longjmp
+    // 2.  Uh ... that's it?
+    // I suspect this will all be easier if condition-case is inside a lambda:
+    // (condition-case e
+    //    (do-stuff)
+    //   (some-error (do-something-else)))
+    // =>
+    //   (condition-case e
+    //      (funcall #'(lambda ()
+    //        (do-stuff))
+    //     (some-error (do-something-else)))
+    // Then we are always handling the error a step up the stack from where it is thrown
 
-        vm_inst_push(&interp->vm, sym);
-        vm_inst_push(&interp->vm, value);
-        vm_inst_push(&interp->vm, LispInt(2));
-        // The split between what happens in here and what happens after the longjmp
-        // is interesting (?)
-        longjmp(interp->vm.jmp_buf, 1);
-        return NIL;
-    }
-    while (interp->return_stack && interp->return_stack->type != sym)
-        pop_return_context();
-    if (!interp->return_stack) {
-        char *message = print_object(cons(sym, cons(value, NIL)));
-        printf("Unhandled exception: %s\n", message);
-        free(message);
-        abort();
-    }
-    interp->return_stack->return_value = value;
-    longjmp(interp->return_stack->buf, 1);
-    return NIL; /* we never actually return */
+    vm_inst_push(&interp->vm, sym);
+    vm_inst_push(&interp->vm, value);
+    vm_inst_push(&interp->vm, LispInt(2));
+    // The split between what happens in here and what happens after the longjmp
+    // is interesting (?)
+
+    longjmp(interp->vm.jmp_buf, 1);
+    return NIL;
 }
 
 lisp_object_t nthcdr(lisp_object_t n, lisp_object_t list)
@@ -2565,7 +2540,8 @@ lisp_object_t save_image(lisp_object_t name)
         exit(1);
     }
     gc();
-    do_write(fd, (char *)&interp->use_vm, sizeof(int));
+    int ignored = 0;
+    do_write(fd, (char *)&ignored, sizeof(int));
     do_write(fd, (char *)&interp->symbol_table, sizeof(lisp_object_t));
     do_write(fd, (char *)&interp->heap, sizeof(struct lisp_heap));
     do_write(fd, interp->heap.from_space, interp->heap.freeptr - interp->heap.from_space);

@@ -1629,14 +1629,6 @@ lisp_object_t null(lisp_object_t obj)
     return (obj == NIL) ? T : NIL;
 }
 
-lisp_object_t append(lisp_object_t x, lisp_object_t y)
-{
-    if (null(x) != NIL)
-        return y;
-    else
-        return cons(car(x), append(cdr(x), y));
-}
-
 lisp_object_t member(lisp_object_t x, lisp_object_t y)
 {
     if (null(y) != NIL)

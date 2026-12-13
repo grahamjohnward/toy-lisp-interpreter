@@ -744,21 +744,6 @@ static void test_null()
     check(null(T) == NIL, "t");
 }
 
-static void test_append()
-{
-    START_OF_TEST("append");
-    init_interpreter_for_tests();
-    char *text1 = "(A B)";
-    char *text2 = "(C D E)";
-    lisp_object_t obj1 = parse1_wrapper(text1);
-    lisp_object_t obj2 = parse1_wrapper(text2);
-    lisp_object_t result = append(obj1, obj2);
-    char *str = print_object(result);
-    check(strcmp("(A B C D E)", str) == 0, "");
-    free(str);
-    free_interpreter();
-}
-
 static void test_member()
 {
     START_OF_TEST("member");
@@ -2325,7 +2310,6 @@ int main(int argc, char **argv)
     test_cdr_of_nil();
     test_parse_list_of_dotted_pairs();
     test_null();
-    test_append();
     test_member();
     test_assoc();
     test_sym();

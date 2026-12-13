@@ -1,0 +1,48 @@
+; (type-of 14)
+integer
+; (type-of 'foo)
+symbol
+; (type-of (cons 'a nil))
+cons
+; (type-of "foo")
+string
+; (type-of #(1 2 3))
+vector
+; (> 3 2 1)
+t
+; (> 3 1 2)
+nil
+; (> -1 -2 -3)
+t
+; (< 1 2 3)
+t
+; (- 10)
+-10
+; (- 10 8)
+2
+; (- 10 6 3)
+1
+; (equalp 3 3)
+t
+; (equalp 3 -1)
+nil
+; (equalp 'foo 'foo)
+t
+; (equalp 'foo 'bar)
+nil
+; (equalp #(1 2 3) #(1 2 3))
+t
+; (equalp #(1 2 3) #(1 2 4))
+nil
+; (equalp #(1 2 3) #(1 2 3 4))
+nil
+; (funcall (function (lambda (x) (prog (y) (setq y 12) bof (setq x 36) boo (return (cons x y))))) 14)
+(36 . 12)
+; (funcall (lambda (x) (+ x 1)) 14)
+15
+; (let (x y) (let ((z (prog1 (+ 3 3) (setq x 14) (setq y 12)))) (list x y z)))
+(14 12 6)
+; (svref #(0 1 2) 2)
+2
+; (condition-case e (svref #(0 1 2) 3) (vector-bounds :ok))
+:ok

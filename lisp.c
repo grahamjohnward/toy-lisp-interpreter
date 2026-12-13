@@ -494,6 +494,7 @@ void init_interpreter_from_image(char *image)
     vm->call_stack_pointer = vm->call_stack;
     vm->top_of_data_stack = vm->data_stack;
     vm->registers.sp = vm->other_data_stack;
+    vm->registers.tags = NIL;
     init_symbols();
     init_builtins();
     interpreter_initialized = 1;

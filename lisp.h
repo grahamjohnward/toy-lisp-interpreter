@@ -132,7 +132,6 @@ lisp_object_t string_equalp(lisp_object_t s1, lisp_object_t s2);
 lisp_object_t eq(lisp_object_t o1, lisp_object_t o2);
 lisp_object_t sublis(lisp_object_t a, lisp_object_t y);
 lisp_object_t null(lisp_object_t obj);
-lisp_object_t member(lisp_object_t x, lisp_object_t y);
 lisp_object_t assoc(lisp_object_t x, lisp_object_t a);
 lisp_object_t evalquote(lisp_object_t fn, lisp_object_t x);
 lisp_object_t eval_toplevel(lisp_object_t e);

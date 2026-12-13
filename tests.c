@@ -744,21 +744,6 @@ static void test_null()
     check(null(T) == NIL, "t");
 }
 
-static void test_member()
-{
-    START_OF_TEST("member");
-    init_interpreter_for_tests();
-    char *text1 = "A";
-    char *text2 = "X";
-    char *text3 = "(A B C D)";
-    lisp_object_t obj1 = parse1_wrapper(text1);
-    lisp_object_t obj2 = parse1_wrapper(text2);
-    lisp_object_t obj3 = parse1_wrapper(text3);
-    check(member(obj1, obj3) != NIL, "A is member");
-    check(member(obj2, obj3) == NIL, "X is not member");
-    free_interpreter();
-}
-
 static void test_assoc()
 {
     START_OF_TEST("assoc");
@@ -2310,7 +2295,6 @@ int main(int argc, char **argv)
     test_cdr_of_nil();
     test_parse_list_of_dotted_pairs();
     test_null();
-    test_member();
     test_assoc();
     test_sym();
     test_evalquote();

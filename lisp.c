@@ -1629,16 +1629,6 @@ lisp_object_t null(lisp_object_t obj)
     return (obj == NIL) ? T : NIL;
 }
 
-lisp_object_t member(lisp_object_t x, lisp_object_t y)
-{
-    if (null(y) != NIL)
-        return NIL;
-    else if (eq(x, car(y)) != NIL)
-        return T;
-    else
-        return member(x, cdr(y));
-}
-
 lisp_object_t assoc(lisp_object_t x, lisp_object_t a)
 {
     if (null(a) != NIL) /* McCarthy's ASSOC does not have this! */

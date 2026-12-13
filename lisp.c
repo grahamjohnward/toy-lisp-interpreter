@@ -1624,24 +1624,6 @@ lisp_object_t atom(lisp_object_t obj)
     return consp(obj) != NIL ? NIL : T;
 }
 
-lisp_object_t sub2(lisp_object_t a, lisp_object_t z)
-{
-    if (a == NIL)
-        return z;
-    else if (eq(caar(a), z) != NIL)
-        return cdar(a);
-    else
-        return sub2(cdr(a), z);
-}
-
-lisp_object_t sublis(lisp_object_t a, lisp_object_t y)
-{
-    if (atom(y) != NIL)
-        return sub2(a, y);
-    else
-        return cons(sublis(a, car(y)), sublis(a, cdr(y)));
-}
-
 lisp_object_t null(lisp_object_t obj)
 {
     return (obj == NIL) ? T : NIL;

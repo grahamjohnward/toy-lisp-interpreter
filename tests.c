@@ -737,21 +737,6 @@ static void test_parse_list_of_dotted_pairs()
 
 // CHECKED DOWN TO HERE
 
-static void test_sublis()
-{
-    START_OF_TEST("sublis");
-    init_interpreter_for_tests();
-    char *text1 = "((X . SHAKESPEARE) (Y . (THE TEMPEST)))";
-    char *text2 = "(X WROTE Y)";
-    lisp_object_t obj1 = parse1_wrapper(text1);
-    lisp_object_t obj2 = parse1_wrapper(text2);
-    lisp_object_t result = sublis(obj1, obj2);
-    char *str = print_object(result);
-    check(strcmp("(SHAKESPEARE WROTE (THE TEMPEST))", str) == 0, "");
-    free(str);
-    free_interpreter();
-}
-
 static void test_null()
 {
     START_OF_TEST("null");
@@ -2339,7 +2324,6 @@ int main(int argc, char **argv)
     test_car_of_nil();
     test_cdr_of_nil();
     test_parse_list_of_dotted_pairs();
-    test_sublis();
     test_null();
     test_append();
     test_member();

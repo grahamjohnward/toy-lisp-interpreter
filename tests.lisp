@@ -36,3 +36,10 @@
 (assoc 'B '((A . (M N)) (B . (car X)) (C . (quote M)) (C . (cdr x))))
 (assoc 'X '((A . (M N)) (B . (car X)) (C . (quote M)) (C . (cdr x))))
 (car '(a . b))
+(cdr '(a . b))
+t
+3
+(cons 'a 'b)
+(if (eq (car (cons (quote a) nil)) (quote a)) (quote ok))
+(if (eq (car (cons (quote a) nil)) (quote b)) (quote bad) (quote ok))
+(funcall (function (lambda (x) (car x))) (cons (quote a) (quote b)))

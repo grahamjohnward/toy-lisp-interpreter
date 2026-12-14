@@ -56,3 +56,19 @@ nil
 (B car X)
 ; (assoc 'X '((A M N) (B car X) (C quote M) (C cdr x)))
 nil
+; (car '(a . b))
+a
+; (cdr '(a . b))
+b
+; t
+t
+; 3
+3
+; (cons 'a 'b)
+(a . b)
+; (if (eq (car (cons 'a nil)) 'a) 'ok)
+ok
+; (if (eq (car (cons 'a nil)) 'b) 'bad 'ok)
+ok
+; (funcall (function (lambda (x) (car x))) (cons 'a 'b))
+a

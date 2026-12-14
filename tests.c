@@ -786,17 +786,6 @@ static void test_eval_helper(char *exprstr, char *expectedstr)
     free_interpreter();
 }
 
-static void test_eval()
-{
-    START_OF_TEST("eval");
-    test_eval_helper("t", "t");
-    test_eval_helper("3", "3");
-    test_eval_helper("(cons (quote A) (quote B))", "(A . B)");
-    test_eval_helper("(if (eq (car (cons (quote A) nil)) (quote A)) (quote OK))", "OK");
-    test_eval_helper("(if (eq (car (cons (quote A) nil)) (quote B)) (quote BAD) (quote OK))", "OK");
-    test_eval_helper("(funcall (function (lambda (X) (car X))) (cons (quote A) (quote B)))", "A");
-}
-
 static void test_load1()
 {
     START_OF_TEST("load");
@@ -2237,7 +2226,6 @@ int main(int argc, char **argv)
     test_cdr_of_nil();
     test_parse_list_of_dotted_pairs();
     test_sym();
-    test_eval();
     test_load();
     test_set();
     test_rplaca();

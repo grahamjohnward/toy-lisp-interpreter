@@ -30,3 +30,9 @@
 ;;; Tests moved from tests.c
 (svref #(0 1 2) 2)
 (condition-case e (svref #(0 1 2) 3) (vector-bounds :ok))
+(null nil)
+(null t)
+(null 'test)
+(assoc 'B '((A . (M N)) (B . (car X)) (C . (quote M)) (C . (cdr x))))
+(assoc 'X '((A . (M N)) (B . (car X)) (C . (quote M)) (C . (cdr x))))
+(car '(a . b))

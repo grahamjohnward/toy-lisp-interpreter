@@ -735,36 +735,6 @@ static void test_parse_list_of_dotted_pairs()
     free_interpreter();
 }
 
-// CHECKED DOWN TO HERE
-
-static void test_null()
-{
-    START_OF_TEST("null");
-    check(null(NIL) != NIL, "nil");
-    check(null(T) == NIL, "t");
-}
-
-static void test_assoc()
-{
-    START_OF_TEST("assoc");
-    init_interpreter_for_tests();
-    lisp_object_t b = NIL;
-    lisp_object_t x = NIL;
-    lisp_object_t result = NIL;
-    char *text1 = "((A . (M N)) (B . (car X)) (C . (quote M)) (C . (cdr x)))";
-    char *text2 = "B";
-    char *text3 = "X";
-    lisp_object_t alist = parse1_wrapper(text1);
-    b = parse1_wrapper(text2);
-    x = parse1_wrapper(text3);
-    result = assoc(b, alist);
-    char *str = print_object(result);
-    check(strcmp("(B car X)", str) == 0, "match found");
-    free(str);
-    check(assoc(x, alist) == NIL, "match not present");
-    free_interpreter();
-}
-
 static void test_sym()
 {
     START_OF_TEST("sym");
@@ -781,30 +751,7 @@ static void test_sym()
     free_interpreter();
 }
 
-static void test_evalquote_helper(char *fnstr, char *exprstr, char *expected)
-{
-    init_interpreter_for_tests();
-    char *fnstr_copy = fnstr;
-    lisp_object_t fn = parse1_wrapper(fnstr);
-    lisp_object_t expr = parse1_wrapper(exprstr);
-    lisp_object_t result = evalquote(fn, expr);
-    char *result_str = print_object(result);
-    check(strcmp(expected, result_str) == 0, fnstr_copy);
-    free(result_str);
-    free_interpreter();
-}
-
-static void test_evalquote()
-{
-    START_OF_TEST("evalquote");
-    test_evalquote_helper("car", "((A . B))", "A");
-    test_evalquote_helper("cdr", "((A . B))", "B");
-    test_evalquote_helper("cdr", "((A . B))", "B");
-    test_evalquote_helper("atom", "(A)", "t");
-    test_evalquote_helper("atom", "((A . B))", "nil");
-    test_evalquote_helper("eq", "(A A)", "t");
-    test_evalquote_helper("eq", "(A B)", "nil");
-}
+// CHECKED DOWN TO HERE
 
 static lisp_object_t test_eval_string_helper(char *exprstr)
 {
@@ -2294,10 +2241,7 @@ int main(int argc, char **argv)
     test_car_of_nil();
     test_cdr_of_nil();
     test_parse_list_of_dotted_pairs();
-    test_null();
-    test_assoc();
     test_sym();
-    test_evalquote();
     test_eval();
     test_load();
     test_set();

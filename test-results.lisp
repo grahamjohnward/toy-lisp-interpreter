@@ -46,3 +46,13 @@ nil
 2
 ; (condition-case e (svref #(0 1 2) 3) (vector-bounds :ok))
 :ok
+; (null nil)
+t
+; (null t)
+nil
+; (null 'test)
+nil
+; (assoc 'B '((A M N) (B car X) (C quote M) (C cdr x)))
+(B car X)
+; (assoc 'X '((A M N) (B car X) (C quote M) (C cdr x)))
+nil

@@ -815,11 +815,6 @@ static void test_load()
     free_interpreter();
 }
 
-lisp_object_t test_fn(lisp_object_t a, lisp_object_t b)
-{
-    return cons(b, a);
-}
-
 static void test_set()
 {
     START_OF_TEST("set");

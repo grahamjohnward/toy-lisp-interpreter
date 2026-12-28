@@ -718,7 +718,7 @@
            `(eval-when ,(cadr form) ,(macroexpand-all (caddr form))))
 	  (t `(,sym ,@(macroexpand-all-list (cdr form)))))))
 
-(defun compile-toplevel (expr)
+(defun %compile-toplevel (expr assemble)
   (let (eval
         (macroexpanded-code (macroexpand-all (convert-quasiquote expr 0))))
     (when (and (consp macroexpanded-code)
@@ -729,7 +729,10 @@
     (let* ((qq-converted-code (convert-quasiquote macroexpanded-code 0))
            (compiled-code (compile qq-converted-code (make-lexical-context))))
       (when eval
-        (let* ((compiled-code-for-eval-when `(make-env 0 ,@compiled-code))
-               (bytecode-for-eval-when (assemble compiled-code-for-eval-when)))
-          (funcall (%eval-make-function bytecode-for-eval-when))))
-      (assemble compiled-code))))
+          (%eval-compiled-code compiled-code))
+      (if assemble
+          (assemble compiled-code)
+          compiled-code))))
+
+(defun compile-toplevel (expr)
+  (%compile-toplevel expr t))

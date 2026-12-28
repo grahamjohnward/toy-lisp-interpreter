@@ -5,7 +5,6 @@
 	(tagbody
 	 loop
 	   (setq input (read1 in-stream))
-           (print input)
            (princ "; " out-stream)
            (print input out-stream)
            (print (eval input) out-stream)

@@ -72,3 +72,11 @@ ok
 ok
 ; (funcall (function (lambda (x) (car x))) (cons 'a 'b))
 a
+; (progn (setq *load-print* nil) (load "test-load.lisp"))
+t
+; (test1 'there)
+(hello . there)
+; (let ((x 12)) (set 'x 14) x)
+14
+; (funcall (function (lambda (x) (set 'x 14) x)) 12)
+14

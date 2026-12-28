@@ -43,3 +43,11 @@ t
 (if (eq (car (cons (quote a) nil)) (quote a)) (quote ok))
 (if (eq (car (cons (quote a) nil)) (quote b)) (quote bad) (quote ok))
 (funcall (function (lambda (x) (car x))) (cons (quote a) (quote b)))
+
+(progn
+  (setq *load-print* nil)
+  (load "test-load.lisp"))
+
+(test1 'there)
+(let ((x 12)) (set 'x 14) x)
+(funcall (function (lambda (x) (set 'x 14) x)) 12)

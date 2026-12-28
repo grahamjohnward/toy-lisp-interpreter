@@ -2271,47 +2271,9 @@ lisp_object_t basic_eval(lisp_object_t e)
     return eval(compile_toplevel(e), NIL);
 }
 
-/* Load */
-
 lisp_object_t eval_toplevel(lisp_object_t e)
 {
     return eval(compile_toplevel(macroexpand_all(e)), NIL);
-}
-
-static void load_eval_callback(void *ignored, lisp_object_t obj)
-{
-    lisp_object_t result = eval_toplevel(obj);
-    char *str = print_object(result);
-    printf("%s\n", str);
-    free(str);
-}
-
-lisp_object_t load(lisp_object_t filename)
-{
-    check_string(filename);
-    size_t len;
-    char *str;
-    get_string_parts(&filename, &len, &str);
-    load_str(str);
-    return T;
-}
-
-void load_str(char *str)
-{
-    int fd = open(str, O_RDONLY);
-    if (fd < 0) {
-        perror(str);
-        abort();
-    }
-    struct text_stream ts;
-    text_stream_init_fd(&ts, fd);
-    parse(&ts, load_eval_callback, NULL);
-    text_stream_free(&ts);
-    int rc = close(fd);
-    if (rc < 0) {
-        perror("close");
-        abort();
-    }
 }
 
 lisp_object_t lisp_read1(lisp_object_t stream)

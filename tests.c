@@ -786,24 +786,6 @@ static void test_eval_helper(char *exprstr, char *expectedstr)
     free_interpreter();
 }
 
-static void test_load1()
-{
-    START_OF_TEST("load");
-    lisp_object_t result1 = test_eval_string_helper("(load \"test-load.lisp\")");
-    check(result1 == T, "load returns T");
-    lisp_object_t result2 = test_eval_string_helper("(test1 (quote there))");
-    char *str = print_object(result2);
-    check(strcmp("(hello . there)", str) == 0, "result of test1");
-    free(str);
-}
-
-static void test_load()
-{
-    init_interpreter_for_tests();
-    test_load1();
-    free_interpreter();
-}
-
 static void test_set()
 {
     START_OF_TEST("set");
@@ -2226,7 +2208,6 @@ int main(int argc, char **argv)
     test_cdr_of_nil();
     test_parse_list_of_dotted_pairs();
     test_sym();
-    test_load();
     test_set();
     test_rplaca();
     test_rplacd();

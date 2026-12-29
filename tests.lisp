@@ -108,3 +108,8 @@ t
 (if2 (eq (car (cons 3 4)) 4) (two-arg-plus 9 9) 'bof)
 (defmacro when2 (test &body then) `(if ,test (progn ,@then) nil))
 (let ((x 'foo)) (when (eq (car (cons 3 2)) 3) (set 'x 'bof) (cons x 14)))
+
+;; Test optional arguments - these only work by accident!
+(set-symbol-function 'test #'(lambda (a &optional b) (cons 'hello (cons a (cons b 'foo)))))
+(test 3 4)
+(test 3)

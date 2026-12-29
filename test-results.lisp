@@ -166,3 +166,9 @@ bof
 when2
 ; (let ((x 'foo)) (when (eq (car (cons 3 2)) 3) (set 'x 'bof) (cons x 14)))
 (bof . 14)
+; (set-symbol-function 'test (function (lambda (a &optional b) (cons 'hello (cons a (cons b 'foo))))))
+test
+; (test 3 4)
+(hello 3 4 . foo)
+; (test 3)
+(hello 3 nil . foo)

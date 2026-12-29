@@ -837,22 +837,6 @@ static void define_defmacro()
     ignored = test_eval_string_helper(defmacro_str);
 }
 
-static void test_optional_arguments()
-{
-    START_OF_TEST("optional_arguments");
-    init_interpreter_for_tests();
-    eval_toplevel(parse1_wrapper("(set-symbol-function 'test #'(lambda (a &optional b) (cons 'hello (cons a (cons b 'foo)))))"));
-    lisp_object_t result = test_eval_string_helper("(test 3 4)");
-    char *str = print_object(result);
-    check(strcmp(str, "(hello 3 4 . foo)") == 0, "provided");
-    free(str);
-    result = test_eval_string_helper("(test 3)");
-    str = print_object(result);
-    check(strcmp(str, "(hello 3 nil . foo)") == 0, "not provided");
-    free(str);
-    free_interpreter();
-}
-
 // use let instead
 static void test_progn()
 {
@@ -2005,7 +1989,6 @@ int main(int argc, char **argv)
     test_parse_function_pointer();
     test_print_function_pointer();
     test_call_function_pointer();
-    test_optional_arguments();
     test_progn();
     test_tagbody();
     test_tagbody_bug();

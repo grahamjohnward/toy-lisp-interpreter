@@ -79,3 +79,5 @@ t
 (two-arg-divide 10 2.5)
 (two-arg-divide 2.5 2)
 (two-arg-divide 7.5 2.5)
+(= 3 3)
+(= 4 3)

@@ -798,13 +798,6 @@ static void test_read_token()
     free(result);
 }
 
-static void test_numeric_equals()
-{
-    START_OF_TEST("numeric_equals");
-    test_eval_helper("(= 3 3)", "t");
-    test_eval_helper("(= 4 3)", "nil");
-}
-
 static void test_parse_function_pointer()
 {
     START_OF_TEST("parse_function_pointer");
@@ -2078,7 +2071,6 @@ int main(int argc, char **argv)
     test_parse_list_of_dotted_pairs();
     test_sym();
     test_read_token();
-    test_numeric_equals();
     test_parse_function_pointer();
     test_print_function_pointer();
     test_call_function_pointer();

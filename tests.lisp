@@ -113,3 +113,5 @@ t
 (set-symbol-function 'test #'(lambda (a &optional b) (cons 'hello (cons a (cons b 'foo)))))
 (test 3 4)
 (test 3)
+
+(let ((x 3) (y 4)) (progn (set 'x 12) (set 'y 13) (cons x y)))

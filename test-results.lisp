@@ -172,3 +172,5 @@ test
 (hello 3 4 . foo)
 ; (test 3)
 (hello 3 nil . foo)
+; (let ((x 3) (y 4)) (progn (set 'x 12) (set 'y 13) (cons x y)))
+(12 . 13)

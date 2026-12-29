@@ -837,18 +837,6 @@ static void define_defmacro()
     ignored = test_eval_string_helper(defmacro_str);
 }
 
-// use let instead
-static void test_progn()
-{
-    START_OF_TEST("progn");
-    init_interpreter_for_tests();
-    lisp_object_t result = test_eval_string_helper("(let ((x 3) (y 4)) (progn (set 'x 12) (set 'y 13) (cons x y)))");
-    char *str = print_object(result);
-    check(strcmp(str, "(12 . 13)") == 0, "ok");
-    free(str);
-    free_interpreter();
-}
-
 static void test_tagbody()
 {
     START_OF_TEST("tagbody");
@@ -1989,7 +1977,6 @@ int main(int argc, char **argv)
     test_parse_function_pointer();
     test_print_function_pointer();
     test_call_function_pointer();
-    test_progn();
     test_tagbody();
     test_tagbody_bug();
     test_tagbody_returns_nil();

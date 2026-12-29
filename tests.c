@@ -786,20 +786,6 @@ static void test_eval_helper(char *exprstr, char *expectedstr)
     free_interpreter();
 }
 
-static void test_rest_args()
-{
-    START_OF_TEST("rest_args");
-    init_interpreter_for_tests();
-    char *teststr = "(set-symbol-function 'foo #'(lambda (a b &rest c) (cons c (cons b a))))";
-    eval_toplevel(parse1_wrapper(teststr));
-    teststr = "(foo 1 2 3)";
-    lisp_object_t result = eval_toplevel(parse1_wrapper(teststr));
-    char *str = print_object(result);
-    check(strcmp("(3 2 . 1)", str), "result");
-    free(str);
-    free_interpreter();
-}
-
 static void test_plus()
 {
     START_OF_TEST("plus");
@@ -2189,7 +2175,6 @@ int main(int argc, char **argv)
     test_cdr_of_nil();
     test_parse_list_of_dotted_pairs();
     test_sym();
-    test_rest_args();
     test_plus();
     test_plus_integer_float();
     test_plus_float_integer();

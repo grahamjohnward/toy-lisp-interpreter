@@ -88,3 +88,7 @@ t
 4
 ; (let (x) (set 'x (cons 3 5)) (rplacd x 7) (cdr x))
 7
+; (set-symbol-function 'foo (function (lambda (a b &rest c) (cons c (cons b a)))))
+foo
+; (foo 1 2 3)
+((3) 2 . 1)

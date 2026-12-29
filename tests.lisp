@@ -57,3 +57,6 @@ t
 
 (let (x) (set 'x (cons 12 13)) (rplaca x 4) (car x))
 (let (x) (set 'x (cons 3 5)) (rplacd x 7) (cdr x))
+
+(set-symbol-function 'foo #'(lambda (a b &rest c) (cons c (cons b a))))
+(foo 1 2 3)

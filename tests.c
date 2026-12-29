@@ -837,12 +837,6 @@ static void define_defmacro()
     ignored = test_eval_string_helper(defmacro_str);
 }
 
-static void test_let()
-{
-    START_OF_TEST("let");
-    test_eval_helper("(let ((a 3) (b (two-arg-plus 10 2)) (c 'frob) (d 14) x) (set 'd 8) (cons (two-arg-plus a b) (cons c (cons x d))))", "(15 frob nil . 8)");
-}
-
 static void test_macroexpand1()
 {
     START_OF_TEST("macroexpand1");
@@ -1928,7 +1922,6 @@ int main(int argc, char **argv)
     test_parse_function_pointer();
     test_print_function_pointer();
     test_call_function_pointer();
-    test_let();
     test_macroexpand1();
     test_macroexpand();
     test_macro_inside_quasiquote();

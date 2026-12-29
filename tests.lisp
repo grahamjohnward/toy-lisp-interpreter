@@ -128,3 +128,7 @@ t
      (return-from b 'hello)))
 (let ((x 14)) (tagbody foo (set 'x (two-arg-plus x 1)) (go frob) (set 'x (two-arg-plus x 1)) frob) x)
 (let ((a 3) (b (two-arg-plus 10 2)) (c 'frob) (d 14) x) (set 'd 8) (cons (two-arg-plus a b) (cons c (cons x d))))
+(defmacro ooh (x) `(aah ,x))
+(defmacro aah (x) `(bar ,x))
+(macroexpand-1 '(ooh (frob)))
+(macroexpand '(ooh (frob)))

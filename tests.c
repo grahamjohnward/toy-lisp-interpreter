@@ -837,42 +837,6 @@ static void define_defmacro()
     ignored = test_eval_string_helper(defmacro_str);
 }
 
-static void test_macroexpand1()
-{
-    START_OF_TEST("macroexpand1");
-    lisp_object_t expr = NIL;
-    lisp_object_t result = NIL;
-    char *str = NULL;
-    init_interpreter_for_tests();
-    define_defmacro();
-    test_eval_string_helper("(defmacro ooh (x) `(aah ,x))");
-    test_eval_string_helper("(defmacro aah (x) `(bar ,x))");
-    expr = parse1_wrapper("(ooh (frob))");
-    result = macroexpand1(expr, NIL);
-    str = print_object(result);
-    check(strcmp("((aah (frob)) . t)", str) == 0, "ok");
-    free(str);
-    free_interpreter();
-}
-
-static void test_macroexpand()
-{
-    START_OF_TEST("macroexpand");
-    lisp_object_t expr = NIL;
-    lisp_object_t result = NIL;
-    char *str = NULL;
-    init_interpreter_for_tests();
-    define_defmacro();
-    test_eval_string_helper("(defmacro ooh (x) `(aah ,x))");
-    test_eval_string_helper("(defmacro aah (x) `(bar ,x))");
-    expr = parse1_wrapper("(ooh (frob))");
-    result = macroexpand(expr, NIL);
-    str = print_object(result);
-    check(strcmp("(bar (frob))", str) == 0, "ok");
-    free(str);
-    free_interpreter();
-}
-
 static void test_macro_inside_quasiquote()
 {
     START_OF_TEST("macro_inside_quasiquote");
@@ -1922,8 +1886,6 @@ int main(int argc, char **argv)
     test_parse_function_pointer();
     test_print_function_pointer();
     test_call_function_pointer();
-    test_macroexpand1();
-    test_macroexpand();
     test_macro_inside_quasiquote();
     test_macroexpand_all_if();
     test_macroexpand_all_progn();

@@ -186,3 +186,11 @@ hello
 15
 ; (let ((a 3) (b (two-arg-plus 10 2)) (c 'frob) (d 14) x) (set 'd 8) (cons (two-arg-plus a b) (cons c (cons x d))))
 (15 frob nil . 8)
+; (defmacro ooh (x) `(aah ,x))
+ooh
+; (defmacro aah (x) `(bar ,x))
+aah
+; (macroexpand-1 '(ooh (frob)))
+((aah (frob)) . t)
+; (macroexpand '(ooh (frob)))
+(bar (frob))

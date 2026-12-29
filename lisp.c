@@ -1836,8 +1836,12 @@ lisp_object_t set_symbol_value(lisp_object_t symbol, lisp_object_t value)
 lisp_object_t symbol_value(lisp_object_t symbol)
 {
     check_symbol(symbol);
-    struct symbol *sym = SymbolPtr(symbol);
-    return sym->value;
+    if (getprop(symbol, sym("param")) == NIL)
+        return raise(sym("unbound-variable"), symbol);
+    else {
+        struct symbol *sym = SymbolPtr(symbol);
+        return sym->value;
+    }
 }
 
 lisp_object_t symbol_function(lisp_object_t symbol)

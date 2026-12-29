@@ -99,3 +99,5 @@ t
 (princ-to-string (function (lambda (x) (cons x x))))
 ;; See above - this prints the symbol cons, not #<function cons>:
 (princ-to-string (function cons))
+
+(condition-case e (cons x x) (unbound-variable (cons 'ohdear e)))

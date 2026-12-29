@@ -823,12 +823,6 @@ static void test_call_function_pointer()
 
 // CHECKED DOWN TO HERE (apart from eval helpers)
 
-static void test_unbound_variable()
-{
-    START_OF_TEST("unbound_variable");
-    test_eval_helper("(condition-case e (cons x x) (unbound-variable (cons 'ohdear e)))", "(ohdear unbound-variable . x)");
-}
-
 static void test_plist()
 {
     START_OF_TEST("plist");
@@ -2044,7 +2038,6 @@ int main(int argc, char **argv)
     test_parse_function_pointer();
     test_print_function_pointer();
     test_call_function_pointer();
-    test_unbound_variable();
     test_plist();
     test_defmacro();
     test_unquote_splice();

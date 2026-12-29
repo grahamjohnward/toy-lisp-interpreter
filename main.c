@@ -120,6 +120,7 @@ int main(int argc, char **argv)
         init_interpreter2(settings.heap_size);
 
     lisp_object_t vmboot_sym = sym("%vmboot");
+    putprop(vmboot_sym, sym("param"), T);
     interp->vm.vm_trace = settings.vm_trace;
     if (settings.vmboot) {
         int fd = open(settings.vmboot, O_RDONLY);

@@ -152,3 +152,5 @@ nil
 "#<function>"
 ; (princ-to-string (function cons))
 "cons"
+; (condition-case e (cons x x) (unbound-variable (cons 'ohdear e)))
+(ohdear unbound-variable . x)

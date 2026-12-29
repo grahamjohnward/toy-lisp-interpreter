@@ -80,3 +80,11 @@ t
 14
 ; (funcall (function (lambda (x) (set 'x 14) x)) 12)
 14
+; (let ((x 12)) (set 'x 14) x)
+14
+; (funcall (function (lambda (x) (set 'x 14) x)) 12)
+14
+; (let (x) (set 'x (cons 12 13)) (rplaca x 4) (car x))
+4
+; (let (x) (set 'x (cons 3 5)) (rplacd x 7) (cdr x))
+7

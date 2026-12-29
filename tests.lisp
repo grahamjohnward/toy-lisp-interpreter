@@ -51,3 +51,9 @@ t
 (test1 'there)
 (let ((x 12)) (set 'x 14) x)
 (funcall (function (lambda (x) (set 'x 14) x)) 12)
+
+(let ((x 12)) (set 'x 14) x)
+(funcall (function (lambda (x) (set 'x 14) x)) 12)
+
+(let (x) (set 'x (cons 12 13)) (rplaca x 4) (car x))
+(let (x) (set 'x (cons 3 5)) (rplacd x 7) (cdr x))

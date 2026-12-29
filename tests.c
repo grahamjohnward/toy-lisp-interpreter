@@ -786,25 +786,6 @@ static void test_eval_helper(char *exprstr, char *expectedstr)
     free_interpreter();
 }
 
-static void test_set()
-{
-    START_OF_TEST("set");
-    test_eval_helper("(let ((x 12)) (set 'x 14) x)", "14");
-    test_eval_helper("(funcall (function (lambda (x) (set 'x 14) x)) 12)", "14");
-}
-
-static void test_rplaca()
-{
-    START_OF_TEST("rplaca");
-    test_eval_helper("(let (x) (set 'x (cons 12 13)) (rplaca x 4) (car x))", "4");
-}
-
-static void test_rplacd()
-{
-    START_OF_TEST("rplacd");
-    test_eval_helper("(let (x) (set 'x (cons 3 5)) (rplacd x 7) (cdr x))", "7");
-}
-
 static void test_rest_args()
 {
     START_OF_TEST("rest_args");
@@ -2208,9 +2189,6 @@ int main(int argc, char **argv)
     test_cdr_of_nil();
     test_parse_list_of_dotted_pairs();
     test_sym();
-    test_set();
-    test_rplaca();
-    test_rplacd();
     test_rest_args();
     test_plus();
     test_plus_integer_float();

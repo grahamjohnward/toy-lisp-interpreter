@@ -84,3 +84,5 @@ t
 
 ;; test_integer_bug
 (two-arg-minus (two-arg-minus 123 12) 312312)
+
+(condition-case e (raise 'ohno 14) (ohno (cons 'error-was e)) (didnt-happen 'frob))

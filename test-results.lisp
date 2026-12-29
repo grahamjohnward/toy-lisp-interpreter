@@ -134,3 +134,5 @@ t
 nil
 ; (two-arg-minus (two-arg-minus 123 12) 312312)
 -312201
+; (condition-case e (raise 'ohno 14) (ohno (cons 'error-was e)) (didnt-happen 'frob))
+(error-was ohno . 14)

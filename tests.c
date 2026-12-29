@@ -823,12 +823,6 @@ static void test_call_function_pointer()
 
 // CHECKED DOWN TO HERE (apart from eval helpers)
 
-static void test_condition_case()
-{
-    START_OF_TEST("condition_case");
-    test_eval_helper("(condition-case e (raise 'ohno 14) (ohno (cons 'error-was e)) (didnt-happen 'frob))", "(error-was ohno . 14)");
-}
-
 static void test_functionp()
 {
     START_OF_TEST("functionp");
@@ -2068,7 +2062,6 @@ int main(int argc, char **argv)
     test_parse_function_pointer();
     test_print_function_pointer();
     test_call_function_pointer();
-    test_condition_case();
     test_functionp();
     test_print_function();
     test_unbound_variable();

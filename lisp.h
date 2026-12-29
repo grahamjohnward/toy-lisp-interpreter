@@ -141,6 +141,7 @@ lisp_object_t lisp_read();
 lisp_object_t read_from_string(lisp_object_t obj);
 lisp_object_t print(lisp_object_t obj, lisp_object_t stream);
 lisp_object_t princ(lisp_object_t obj, lisp_object_t stream);
+lisp_object_t princ_to_string(lisp_object_t obj);
 lisp_object_t plus(lisp_object_t x, lisp_object_t y);
 lisp_object_t minus(lisp_object_t x, lisp_object_t y);
 lisp_object_t times(lisp_object_t x, lisp_object_t y);

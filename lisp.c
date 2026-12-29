@@ -282,6 +282,7 @@ static void init_builtins()
     DEFBUILTIN("read-from-string", read_from_string, 1);
     DEFBUILTIN("%print", print, 2);
     DEFBUILTIN("%princ", princ, 2);
+    DEFBUILTIN("princ-to-string", princ_to_string, 1);
     DEFBUILTIN("rplaca", rplaca, 2);
     DEFBUILTIN("rplacd", rplacd, 2);
     DEFBUILTIN("two-arg-plus", plus, 2);
@@ -2325,6 +2326,23 @@ lisp_object_t princ(lisp_object_t obj, lisp_object_t stream)
         free(str);
     }
     return obj;
+}
+
+lisp_object_t princ_to_string(lisp_object_t obj)
+{
+    char *str;
+    size_t len;
+    lisp_object_t result = NIL;
+    if (stringp(obj) != NIL) {
+        get_string_parts(&obj, &len, &str);
+        result = allocate_string(len, str);
+    } else {
+        str = print_object(obj);
+        len = strlen(str) + 1;
+        result = allocate_string(len, str);
+        free(str);
+    }
+    return result;
 }
 
 #define PLUS_OR_MINUS(op)                  \

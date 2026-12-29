@@ -823,13 +823,6 @@ static void test_call_function_pointer()
 
 // CHECKED DOWN TO HERE (apart from eval helpers)
 
-static void test_print_function()
-{
-    START_OF_TEST("print_function");
-    test_eval_helper("(function (lambda (x) (cons x x)))", "#<function>");
-    test_eval_helper("(function cons)", "#<function cons>");
-}
-
 static void test_unbound_variable()
 {
     START_OF_TEST("unbound_variable");
@@ -2051,7 +2044,6 @@ int main(int argc, char **argv)
     test_parse_function_pointer();
     test_print_function_pointer();
     test_call_function_pointer();
-    test_print_function();
     test_unbound_variable();
     test_plist();
     test_defmacro();

@@ -92,3 +92,10 @@ t
 ;; This is nil since #'foo evaluates to the symbol foo - need to fix:
 (functionp 'foo)
 (functionp 14)
+
+(princ-to-string '(a b))
+(princ-to-string "bof")
+
+(princ-to-string (function (lambda (x) (cons x x))))
+;; See above - this prints the symbol cons, not #<function cons>:
+(princ-to-string (function cons))

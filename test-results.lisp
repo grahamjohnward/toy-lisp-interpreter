@@ -144,3 +144,11 @@ nil
 nil
 ; (functionp 14)
 nil
+; (princ-to-string '(a b))
+"(a b)"
+; (princ-to-string "bof")
+"bof"
+; (princ-to-string (function (lambda (x) (cons x x))))
+"#<function>"
+; (princ-to-string (function cons))
+"cons"

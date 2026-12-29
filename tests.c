@@ -837,55 +837,6 @@ static void define_defmacro()
     ignored = test_eval_string_helper(defmacro_str);
 }
 
-static void test_tagbody()
-{
-    START_OF_TEST("tagbody");
-    init_interpreter_for_tests();
-    lisp_object_t result = test_eval_string_helper("(let ((x 10)) (block b (tagbody iterate (if (= x 0) (return-from b 'done) (progn (set 'x (two-arg-minus x 1)) (go iterate))))))");
-    char *str = print_object(result);
-    check(strcmp("done", str) == 0, "ok");
-    free(str);
-    free_interpreter();
-}
-
-static void test_tagbody_bug()
-{
-    START_OF_TEST("tagbody_bug");
-    init_interpreter_for_tests();
-    lisp_object_t result = test_eval_string_helper("(let ((x 2)) (progn (tagbody (set 'x 14)) x))");
-    check(result == LispInt(14), "ok");
-    free_interpreter();
-}
-
-static void test_tagbody_returns_nil()
-{
-    START_OF_TEST("tagbody_returns_nil");
-    test_eval_helper("(tagbody 14)", "nil");
-}
-
-// not sure about this one
-static void test_tagbody_condition_case()
-{
-    START_OF_TEST("tagbody_condition_case");
-    init_interpreter_for_tests();
-    lisp_object_t result = test_eval_string_helper("(block b (tagbody (condition-case e (raise 'ohno) (ohno (go hello))) (return-from b 'bad) hello (return-from b 'hello)))");
-    char *str = print_object(result);
-    check(strcmp("hello", str) == 0, "ok");
-    free(str);
-    free_interpreter();
-}
-
-static void test_tagbody_tag_as_last_form()
-{
-    START_OF_TEST("tagbody_tag_as_last_form");
-    init_interpreter_for_tests();
-    lisp_object_t result = test_eval_string_helper("(let ((x 14)) (tagbody foo (set 'x (two-arg-plus x 1)) (go frob) (set 'x (two-arg-plus x 1)) frob) x)");
-    char *str = print_object(result);
-    check(strcmp("15", str) == 0, "ok");
-    free(str);
-    free_interpreter();
-}
-
 static void test_let()
 {
     START_OF_TEST("let");
@@ -1977,11 +1928,6 @@ int main(int argc, char **argv)
     test_parse_function_pointer();
     test_print_function_pointer();
     test_call_function_pointer();
-    test_tagbody();
-    test_tagbody_bug();
-    test_tagbody_returns_nil();
-    test_tagbody_condition_case();
-    test_tagbody_tag_as_last_form();
     test_let();
     test_macroexpand1();
     test_macroexpand();

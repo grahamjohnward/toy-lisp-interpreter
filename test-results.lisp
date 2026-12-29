@@ -174,3 +174,13 @@ test
 (hello 3 nil . foo)
 ; (let ((x 3) (y 4)) (progn (set 'x 12) (set 'y 13) (cons x y)))
 (12 . 13)
+; (let ((x 10)) (block b (tagbody iterate (if (= x 0) (return-from b 'done) (progn (set 'x (two-arg-minus x 1)) (go iterate))))))
+done
+; (let ((x 2)) (progn (tagbody (set 'x 14)) x))
+14
+; (tagbody 14)
+nil
+; (block b (tagbody (condition-case e (raise 'ohno) (ohno (go hello))) (return-from b 'bad) hello (return-from b 'hello)))
+hello
+; (let ((x 14)) (tagbody foo (set 'x (two-arg-plus x 1)) (go frob) (set 'x (two-arg-plus x 1)) frob) x)
+15

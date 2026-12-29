@@ -106,3 +106,5 @@ t
 (defmacro if2 (test then else) `(if ,test ,then ,else))
 (if2 (eq (car (cons 3 4)) 3) (two-arg-plus 9 9) 'bof)
 (if2 (eq (car (cons 3 4)) 4) (two-arg-plus 9 9) 'bof)
+(defmacro when2 (test &body then) `(if ,test (progn ,@then) nil))
+(let ((x 'foo)) (when (eq (car (cons 3 2)) 3) (set 'x 'bof) (cons x 14)))

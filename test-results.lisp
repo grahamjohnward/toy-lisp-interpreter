@@ -162,3 +162,7 @@ if2
 18
 ; (if2 (eq (car (cons 3 4)) 4) (two-arg-plus 9 9) 'bof)
 bof
+; (defmacro when2 (test &body then) `(if ,test (progn ,@then) nil))
+when2
+; (let ((x 'foo)) (when (eq (car (cons 3 2)) 3) (set 'x 'bof) (cons x 14)))
+(bof . 14)

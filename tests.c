@@ -837,19 +837,6 @@ static void define_defmacro()
     ignored = test_eval_string_helper(defmacro_str);
 }
 
-static void test_unquote_splice()
-{
-    START_OF_TEST("unquote_splice");
-    init_interpreter_for_tests();
-    define_defmacro();
-    test_eval_string_helper("(defmacro when (test &body then) `(if ,test (progn ,@then) nil))");
-    lisp_object_t result = test_eval_string_helper("(let ((x 'foo)) (when (eq (car (cons 3 2)) 3) (set 'x 'bof) (cons x 14)))");
-    char *str = print_object(result);
-    check(strcmp("(bof . 14)", str) == 0, "ok");
-    free(str);
-    free_interpreter();
-}
-
 static void test_optional_arguments()
 {
     START_OF_TEST("optional_arguments");
@@ -2018,7 +2005,6 @@ int main(int argc, char **argv)
     test_parse_function_pointer();
     test_print_function_pointer();
     test_call_function_pointer();
-    test_unquote_splice();
     test_optional_arguments();
     test_progn();
     test_tagbody();

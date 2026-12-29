@@ -751,8 +751,6 @@ static void test_sym()
     free_interpreter();
 }
 
-// CHECKED DOWN TO HERE
-
 static lisp_object_t test_eval_string_helper(char *exprstr)
 {
     lisp_object_t expr = NIL, result = NIL;
@@ -823,11 +821,7 @@ static void test_call_function_pointer()
     // test_eval_helper("((built-in-function 0x404f90 2) 3 4)", "(3 . 4)");
 }
 
-static void test_integer_bug()
-{
-    START_OF_TEST("integer_bug");
-    test_eval_helper("(two-arg-minus (two-arg-minus 123 12) 312312)", "-312201");
-}
+// CHECKED DOWN TO HERE (apart from eval helpers)
 
 static void test_condition_case()
 {
@@ -2074,7 +2068,6 @@ int main(int argc, char **argv)
     test_parse_function_pointer();
     test_print_function_pointer();
     test_call_function_pointer();
-    test_integer_bug();
     test_condition_case();
     test_functionp();
     test_print_function();

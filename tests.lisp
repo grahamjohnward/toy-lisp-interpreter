@@ -81,3 +81,6 @@ t
 (two-arg-divide 7.5 2.5)
 (= 3 3)
 (= 4 3)
+
+;; test_integer_bug
+(two-arg-minus (two-arg-minus 123 12) 312312)

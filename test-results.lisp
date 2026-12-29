@@ -92,3 +92,11 @@ t
 foo
 ; (foo 1 2 3)
 ((3) 2 . 1)
+; (two-arg-plus 3 4)
+7
+; (two-arg-plus 1 1.25)
+2.25
+; (two-arg-plus 1.25 1)
+2.25
+; (two-arg-plus 1.25 1.25)
+2.5

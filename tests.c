@@ -786,30 +786,6 @@ static void test_eval_helper(char *exprstr, char *expectedstr)
     free_interpreter();
 }
 
-static void test_plus()
-{
-    START_OF_TEST("plus");
-    test_eval_helper("(two-arg-plus 3 4)", "7");
-}
-
-static void test_plus_integer_float()
-{
-    START_OF_TEST("plus_integer_float");
-    test_eval_helper("(two-arg-plus 1 1.25)", "2.25");
-}
-
-static void test_plus_float_integer()
-{
-    START_OF_TEST("plus_float_integer");
-    test_eval_helper("(two-arg-plus 1.25 1)", "2.25");
-}
-
-static void test_plus_float_float()
-{
-    START_OF_TEST("plus_float_float");
-    test_eval_helper("(two-arg-plus 1.25 1.25)", "2.5");
-}
-
 static void test_minus()
 {
     START_OF_TEST("minus");
@@ -2175,10 +2151,6 @@ int main(int argc, char **argv)
     test_cdr_of_nil();
     test_parse_list_of_dotted_pairs();
     test_sym();
-    test_plus();
-    test_plus_integer_float();
-    test_plus_float_integer();
-    test_plus_float_float();
     test_minus();
     test_minus_integer_float();
     test_minus_float_integer();

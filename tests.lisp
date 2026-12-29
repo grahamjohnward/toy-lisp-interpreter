@@ -60,3 +60,8 @@ t
 
 (set-symbol-function 'foo #'(lambda (a b &rest c) (cons c (cons b a))))
 (foo 1 2 3)
+
+(two-arg-plus 3 4)
+(two-arg-plus 1 1.25)
+(two-arg-plus 1.25 1)
+(two-arg-plus 1.25 1.25)

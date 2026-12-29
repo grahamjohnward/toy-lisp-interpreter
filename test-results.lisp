@@ -100,3 +100,31 @@ foo
 2.25
 ; (two-arg-plus 1.25 1.25)
 2.5
+; (two-arg-minus 7 4)
+3
+; (two-arg-minus 2 0.25)
+1.75
+; (two-arg-minus 1.25 1)
+0.25
+; (two-arg-minus 1.25 0.5)
+0.75
+; (two-arg-times 3 4)
+12
+; (two-arg-times -3 4)
+-12
+; (two-arg-times 65536 65536)
+4294967296
+; (two-arg-times 2 1.25)
+2.5
+; (two-arg-times 1.25 2)
+2.5
+; (two-arg-times 2.5 2.5)
+6.25
+; (two-arg-divide 256 -2)
+-128
+; (two-arg-divide 10 2.5)
+4.
+; (two-arg-divide 2.5 2)
+1.25
+; (two-arg-divide 7.5 2.5)
+3.

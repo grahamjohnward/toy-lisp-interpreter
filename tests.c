@@ -837,20 +837,6 @@ static void define_defmacro()
     ignored = test_eval_string_helper(defmacro_str);
 }
 
-static void test_defmacro()
-{
-    START_OF_TEST("defmacro");
-    lisp_object_t result = NIL;
-    init_interpreter_for_tests();
-    define_defmacro();
-    test_eval_string_helper("(defmacro if2 (test then else) `(if ,test ,then ,else))");
-    result = test_eval_string_helper("(if2 (eq (car (cons 3 4)) 3) (two-arg-plus 9 9) 'bof)");
-    check(result == LispInt(18), "test1");
-    result = test_eval_string_helper("(if2 (eq (car (cons 3 4)) 4) (two-arg-plus 9 9) 'bof)");
-    check(eq(result, sym("bof")) != NIL, "test2");
-    free_interpreter();
-}
-
 static void test_unquote_splice()
 {
     START_OF_TEST("unquote_splice");
@@ -2032,7 +2018,6 @@ int main(int argc, char **argv)
     test_parse_function_pointer();
     test_print_function_pointer();
     test_call_function_pointer();
-    test_defmacro();
     test_unquote_splice();
     test_optional_arguments();
     test_progn();

@@ -156,3 +156,9 @@ nil
 (ohdear unbound-variable . x)
 ; (progn (putprop 'foo 'greeting '(hello world)) (get 'foo 'greeting))
 (hello world)
+; (defmacro if2 (test then else) `(if ,test ,then ,else))
+if2
+; (if2 (eq (car (cons 3 4)) 3) (two-arg-plus 9 9) 'bof)
+18
+; (if2 (eq (car (cons 3 4)) 4) (two-arg-plus 9 9) 'bof)
+bof

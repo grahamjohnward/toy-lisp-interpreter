@@ -102,3 +102,7 @@ t
 
 (condition-case e (cons x x) (unbound-variable (cons 'ohdear e)))
 (progn (putprop 'foo 'greeting '(hello world)) (get 'foo 'greeting))
+
+(defmacro if2 (test then else) `(if ,test ,then ,else))
+(if2 (eq (car (cons 3 4)) 3) (two-arg-plus 9 9) 'bof)
+(if2 (eq (car (cons 3 4)) 4) (two-arg-plus 9 9) 'bof)

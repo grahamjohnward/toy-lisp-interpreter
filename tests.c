@@ -823,12 +823,6 @@ static void test_call_function_pointer()
 
 // CHECKED DOWN TO HERE (apart from eval helpers)
 
-static void test_plist()
-{
-    START_OF_TEST("plist");
-    test_eval_helper("(progn (putprop 'foo 'greeting '(hello world)) (get 'foo 'greeting))", "(hello world)");
-}
-
 static void define_defmacro()
 {
     lisp_object_t ignored = NIL;
@@ -2038,7 +2032,6 @@ int main(int argc, char **argv)
     test_parse_function_pointer();
     test_print_function_pointer();
     test_call_function_pointer();
-    test_plist();
     test_defmacro();
     test_unquote_splice();
     test_optional_arguments();

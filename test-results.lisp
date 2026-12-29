@@ -154,3 +154,5 @@ nil
 "cons"
 ; (condition-case e (cons x x) (unbound-variable (cons 'ohdear e)))
 (ohdear unbound-variable . x)
+; (progn (putprop 'foo 'greeting '(hello world)) (get 'foo 'greeting))
+(hello world)

@@ -101,3 +101,4 @@ t
 (princ-to-string (function cons))
 
 (condition-case e (cons x x) (unbound-variable (cons 'ohdear e)))
+(progn (putprop 'foo 'greeting '(hello world)) (get 'foo 'greeting))

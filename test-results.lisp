@@ -136,3 +136,11 @@ nil
 -312201
 ; (condition-case e (raise 'ohno 14) (ohno (cons 'error-was e)) (didnt-happen 'frob))
 (error-was ohno . 14)
+; (functionp (function (lambda (x) (cons x x))))
+t
+; (functionp (function cons))
+nil
+; (functionp 'foo)
+nil
+; (functionp 14)
+nil

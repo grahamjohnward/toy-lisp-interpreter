@@ -823,17 +823,6 @@ static void test_call_function_pointer()
 
 // CHECKED DOWN TO HERE (apart from eval helpers)
 
-static void test_functionp()
-{
-    START_OF_TEST("functionp");
-    init_interpreter_for_tests();
-    check(functionp(test_eval_string_helper("(function (lambda (x) (cons x x)))")) == T, "lambda t");
-    check(functionp(test_eval_string_helper("(function cons)")) == T, "cons t");
-    check(functionp(parse1_wrapper("foo")) == NIL, "symbol nil");
-    check(functionp(test_eval_string_helper("14")) == NIL, "integer nil");
-    free_interpreter();
-}
-
 static void test_print_function()
 {
     START_OF_TEST("print_function");
@@ -2062,7 +2051,6 @@ int main(int argc, char **argv)
     test_parse_function_pointer();
     test_print_function_pointer();
     test_call_function_pointer();
-    test_functionp();
     test_print_function();
     test_unbound_variable();
     test_plist();

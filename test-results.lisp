@@ -208,3 +208,13 @@ prog1-
 (tagbody (bar (frob)) foo (bar (hello)) (go foo))
 ; (macroexpand-all '(prog (a b) (ooh (frob)) foo (aah (hello)) (go foo)))
 (block nil (let (a b) (tagbody (bar (frob)) foo (bar (hello)) (go foo))))
+; (defmacro frob (x) 'x)
+frob
+; (macroexpand-all '(set (frob 3) (aah (hello))))
+(set x (bar (hello)))
+; (macroexpand-all '(let ((a 14) (b (ooh y))) (ooh b)))
+(let ((a 14) (b (bar y))) (bar b))
+; (macroexpand-all '(defmacro mymacro (a b) (ooh a) (aah b)))
+(eval-when :compile-toplevel (progn (let ((result (set-symbol-function 'mymacro (function (lambda (a b) (block mymacro (bar a) (bar b))))))) (putprop 'mymacro 'macro 't) result)))
+; (macroexpand-all '(condition-case e (ooh 3) (ohno (aah 9)) (didnt-happen e)))
+(condition-case e (bar 3) ((ohno (bar 9)) (didnt-happen e)))

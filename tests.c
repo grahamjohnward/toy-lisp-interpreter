@@ -837,74 +837,6 @@ static void define_defmacro()
     ignored = test_eval_string_helper(defmacro_str);
 }
 
-static void test_macroexpand_all_set()
-{
-    START_OF_TEST("macroexpand_all_set");
-    init_interpreter_for_tests();
-    define_defmacro();
-    lisp_object_t expr = NIL;
-    lisp_object_t result = NIL;
-    test_eval_string_helper("(defmacro frob (x) 'x)");
-    test_eval_string_helper("(defmacro aah (x) `(bar ,x))");
-    expr = parse1_wrapper("(set (frob 3) (aah (hello)))");
-    result = macroexpand_all(expr);
-    char *str = print_object(result);
-    check(strcmp("(set x (bar (hello)))", str) == 0, "ok");
-    free(str);
-    free_interpreter();
-}
-
-static void test_macroexpand_all_let()
-{
-    START_OF_TEST("macroexpand_all_let");
-    init_interpreter_for_tests();
-    define_defmacro();
-    lisp_object_t expr = NIL;
-    lisp_object_t result = NIL;
-    test_eval_string_helper("(defmacro ooh (x) `(aah ,x))");
-    test_eval_string_helper("(defmacro aah (x) `(bar ,x))");
-    expr = parse1_wrapper("(let ((a 14) (b (ooh y))) (ooh b))");
-    result = macroexpand_all(expr);
-    char *str = print_object(result);
-    check(strcmp("(let ((a 14) (b (bar y))) (bar b))", str) == 0, "ok");
-    free(str);
-    free_interpreter();
-}
-
-static void test_macroexpand_all_defmacro()
-{
-    START_OF_TEST("macroexpand_all_defmacro");
-    init_interpreter_for_tests();
-    define_defmacro();
-    lisp_object_t expr = NIL;
-    lisp_object_t result = NIL;
-    test_eval_string_helper("(defmacro ooh (x) `(aah ,x))");
-    test_eval_string_helper("(defmacro aah (x) `(bar ,x))");
-    expr = parse1_wrapper("(defmacro mymacro (a b) (ooh a) (aah b))");
-    result = macroexpand_all(expr);
-    char *str = print_object(result);
-    check(strcmp("(progn (let ((result (set-symbol-function 'mymacro (function (lambda (a b) (block mymacro (bar a) (bar b))))))) (putprop 'mymacro 'macro 't) result))", str) == 0, "ok");
-    free(str);
-    free_interpreter();
-}
-
-static void test_macroexpand_all_condition_case()
-{
-    START_OF_TEST("macroexpand_all_condition_case");
-    init_interpreter_for_tests();
-    define_defmacro();
-    lisp_object_t expr = NIL;
-    lisp_object_t result = NIL;
-    test_eval_string_helper("(defmacro ooh (x) `(aah ,x))");
-    test_eval_string_helper("(defmacro aah (x) `(bar ,x))");
-    expr = parse1_wrapper("(condition-case e (ooh 3) (ohno (aah 9)) (didnt-happen e))");
-    result = macroexpand_all(expr);
-    char *str = print_object(result);
-    check(strcmp("(condition-case e (bar 3) (ohno (bar 9)) (didnt-happen e))", str) == 0, "ok");
-    free(str);
-    free_interpreter();
-}
-
 static void test_lambda_implicit_progn()
 {
     START_OF_TEST("lambda_implicit_progn");
@@ -1781,10 +1713,6 @@ int main(int argc, char **argv)
     test_parse_function_pointer();
     test_print_function_pointer();
     test_call_function_pointer();
-    test_macroexpand_all_set();
-    test_macroexpand_all_let();
-    test_macroexpand_all_defmacro();
-    test_macroexpand_all_condition_case();
     test_lambda_implicit_progn();
     test_lisp_heap_cons();
     test_lisp_heap_copy_single_object();

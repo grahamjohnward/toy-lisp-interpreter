@@ -150,3 +150,10 @@ t
 (macroexpand-all '(lambda (x) (ooh (frob)) (aah (hello))))
 (macroexpand-all '(tagbody (ooh (frob)) foo (aah (hello)) (go foo)))
 (macroexpand-all '(prog (a b) (ooh (frob)) foo (aah (hello)) (go foo)))
+
+(defmacro frob (x) 'x)
+(macroexpand-all '(set (frob 3) (aah (hello))))
+
+(macroexpand-all '(let ((a 14) (b (ooh y))) (ooh b)))
+(macroexpand-all '(defmacro mymacro (a b) (ooh a) (aah b)))
+(macroexpand-all '(condition-case e (ooh 3) (ohno (aah 9)) (didnt-happen e)))

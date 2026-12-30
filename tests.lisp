@@ -144,3 +144,9 @@ t
          ,@(cdr forms)
          ,result))))
 (macroexpand-all '`(foobar ,(prog1- (a) (b) (c))))
+
+(macroexpand-all '(if nil 'ooh (ooh (frob))))
+(macroexpand-all '(progn (ooh (frob)) (aah (hello))))
+(macroexpand-all '(lambda (x) (ooh (frob)) (aah (hello))))
+(macroexpand-all '(tagbody (ooh (frob)) foo (aah (hello)) (go foo)))
+(macroexpand-all '(prog (a b) (ooh (frob)) foo (aah (hello)) (go foo)))

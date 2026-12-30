@@ -198,3 +198,13 @@ aah
 prog1-
 ; (macroexpand-all '`(foobar ,(prog1- (a) (b) (c))))
 (cons 'foobar (cons (progn (let ((g47 (a))) (b) (c) g47)) 'nil))
+; (macroexpand-all '(if nil 'ooh (ooh (frob))))
+(if nil 'ooh (bar (frob)))
+; (macroexpand-all '(progn (ooh (frob)) (aah (hello))))
+(progn (bar (frob)) (bar (hello)))
+; (macroexpand-all '(lambda (x) (ooh (frob)) (aah (hello))))
+(function (lambda (x) (bar (frob)) (bar (hello))))
+; (macroexpand-all '(tagbody (ooh (frob)) foo (aah (hello)) (go foo)))
+(tagbody (bar (frob)) foo (bar (hello)) (go foo))
+; (macroexpand-all '(prog (a b) (ooh (frob)) foo (aah (hello)) (go foo)))
+(block nil (let (a b) (tagbody (bar (frob)) foo (bar (hello)) (go foo))))

@@ -837,89 +837,6 @@ static void define_defmacro()
     ignored = test_eval_string_helper(defmacro_str);
 }
 
-static void test_macroexpand_all_if()
-{
-    START_OF_TEST("macroexpand_all_if");
-    init_interpreter_for_tests();
-    define_defmacro();
-    test_eval_string_helper("(defmacro ooh (x) `(aah ,x))");
-    test_eval_string_helper("(defmacro aah (x) `(bar ,x))");
-    lisp_object_t expr = parse1_wrapper("(if nil 'ooh (ooh (frob)))");
-    lisp_object_t result = macroexpand_all(expr);
-    char *str = print_object(result);
-    check(strcmp("(if nil 'ooh (bar (frob)))", str) == 0, "ok");
-    free(str);
-    free_interpreter();
-}
-
-static void test_macroexpand_all_progn()
-{
-    START_OF_TEST("macroexpand_all_progn");
-    init_interpreter_for_tests();
-    define_defmacro();
-    lisp_object_t expr = NIL;
-    lisp_object_t result = NIL;
-    test_eval_string_helper("(defmacro ooh (x) `(aah ,x))");
-    test_eval_string_helper("(defmacro aah (x) `(bar ,x))");
-    expr = parse1_wrapper("(progn (ooh (frob)) (aah (hello)))");
-    result = macroexpand_all(expr);
-    char *str = print_object(result);
-    check(strcmp("(progn (bar (frob)) (bar (hello)))", str) == 0, "ok");
-    free(str);
-    free_interpreter();
-}
-
-static void test_macroexpand_all_lambda()
-{
-    START_OF_TEST("macroexpand_all_lambda");
-    init_interpreter_for_tests();
-    define_defmacro();
-    lisp_object_t expr = NIL;
-    lisp_object_t result = NIL;
-    test_eval_string_helper("(defmacro ooh (x) `(aah ,x))");
-    test_eval_string_helper("(defmacro aah (x) `(bar ,x))");
-    expr = parse1_wrapper("(lambda (x) (ooh (frob)) (aah (hello)))");
-    result = macroexpand_all(expr);
-    char *str = print_object(result);
-    check(strcmp("(lambda (x) (bar (frob)) (bar (hello)))", str) == 0, "ok");
-    free(str);
-    free_interpreter();
-}
-
-static void test_macroexpand_all_tagbody()
-{
-    START_OF_TEST("macroexpand_all_tagbody");
-    init_interpreter_for_tests();
-    define_defmacro();
-    lisp_object_t expr = NIL;
-    lisp_object_t result = NIL;
-    test_eval_string_helper("(defmacro ooh (x) `(aah ,x))");
-    test_eval_string_helper("(defmacro aah (x) `(bar ,x))");
-    expr = parse1_wrapper("(tagbody (ooh (frob)) foo (aah (hello)) (go foo))");
-    result = macroexpand_all(expr);
-    char *str = print_object(result);
-    check(strcmp("(tagbody (bar (frob)) foo (bar (hello)) (go foo))", str) == 0, "ok");
-    free(str);
-    free_interpreter();
-}
-
-static void test_macroexpand_all_prog()
-{
-    START_OF_TEST("macroexpand_all_prog");
-    init_interpreter_for_tests();
-    define_defmacro();
-    lisp_object_t expr = NIL;
-    lisp_object_t result = NIL;
-    test_eval_string_helper("(defmacro ooh (x) `(aah ,x))");
-    test_eval_string_helper("(defmacro aah (x) `(bar ,x))");
-    expr = parse1_wrapper("(prog (a b) (ooh (frob)) foo (aah (hello)) (go foo))");
-    result = macroexpand_all(expr);
-    char *str = print_object(result);
-    check(strcmp("(prog (a b) (bar (frob)) foo (bar (hello)) (go foo))", str) == 0, "ok");
-    free(str);
-    free_interpreter();
-}
-
 static void test_macroexpand_all_set()
 {
     START_OF_TEST("macroexpand_all_set");
@@ -1864,11 +1781,6 @@ int main(int argc, char **argv)
     test_parse_function_pointer();
     test_print_function_pointer();
     test_call_function_pointer();
-    test_macroexpand_all_if();
-    test_macroexpand_all_progn();
-    test_macroexpand_all_lambda();
-    test_macroexpand_all_tagbody();
-    test_macroexpand_all_prog();
     test_macroexpand_all_set();
     test_macroexpand_all_let();
     test_macroexpand_all_defmacro();

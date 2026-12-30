@@ -837,28 +837,6 @@ static void define_defmacro()
     ignored = test_eval_string_helper(defmacro_str);
 }
 
-static void test_macro_inside_quasiquote()
-{
-    START_OF_TEST("macro_inside_quasiquote");
-    lisp_object_t result = NIL;
-    lisp_object_t parsed = NIL;
-    char *str = NULL;
-    init_interpreter(65536);
-    define_defmacro();
-    test_eval_string_helper("(defmacro prog1- (&body forms)"
-                            "  (let ((first (car forms))"
-                            "        (result (gensym)))"
-                            "    `(progn"
-                            "       (let ((,result ,first))"
-                            "           ,@(cdr forms)"
-                            "           ,result))))");
-    parsed = parse1_wrapper("(,(prog1- (cons 1 2) 'foo) ,(prog1- (cons 3 4) 'bar) #(,(prog1- 'a 'b) 14 15))");
-    result = macroexpand_all_quasiquote(parsed, 1);
-    str = print_object(result);
-    check(strcmp("(,(progn (let ((g0 (cons 1 2))) 'foo g0)) ,(progn (let ((g1 (cons 3 4))) 'bar g1)) #(,(progn (let ((g2 'a)) 'b g2)) 14 15))", str) == 0, "ok");
-    free_interpreter();
-}
-
 static void test_macroexpand_all_if()
 {
     START_OF_TEST("macroexpand_all_if");
@@ -1886,7 +1864,6 @@ int main(int argc, char **argv)
     test_parse_function_pointer();
     test_print_function_pointer();
     test_call_function_pointer();
-    test_macro_inside_quasiquote();
     test_macroexpand_all_if();
     test_macroexpand_all_progn();
     test_macroexpand_all_lambda();

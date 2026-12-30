@@ -194,3 +194,7 @@ aah
 ((aah (frob)) . t)
 ; (macroexpand '(ooh (frob)))
 (bar (frob))
+; (defmacro prog1- (&body forms) (let ((first (car forms)) (result (gensym))) `(progn (let ((,result ,first)) ,@(cdr forms) ,result))))
+prog1-
+; (macroexpand-all '`(foobar ,(prog1- (a) (b) (c))))
+(cons 'foobar (cons (progn (let ((g47 (a))) (b) (c) g47)) 'nil))

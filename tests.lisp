@@ -132,3 +132,15 @@ t
 (defmacro aah (x) `(bar ,x))
 (macroexpand-1 '(ooh (frob)))
 (macroexpand '(ooh (frob)))
+
+;; This is based on test_macro_inside_quasiquote, however
+;; quasiquotation works differently here and I'm not sure the test
+;; carries over
+(defmacro prog1- (&body forms)
+  (let ((first (car forms))
+        (result (gensym)))
+    `(progn
+       (let ((,result ,first))
+         ,@(cdr forms)
+         ,result))))
+(macroexpand-all '`(foobar ,(prog1- (a) (b) (c))))

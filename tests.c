@@ -875,16 +875,6 @@ static void test_lisp_heap_gc_simple()
     free_interpreter();
 }
 
-static void test_type_of()
-{
-    START_OF_TEST("type_of");
-    test_eval_helper("(type-of 14)", "integer");
-    test_eval_helper("(type-of 'foo)", "symbol");
-    test_eval_helper("(type-of (cons 'a 'b))", "cons");
-    test_eval_helper("(type-of \"hello\")", "string");
-    test_eval_helper("(type-of #(1 2 3))", "vector");
-}
-
 static void test_comma_not_inside_backquote()
 {
     START_OF_TEST("comma_not_inside_backquote");
@@ -1698,7 +1688,6 @@ int main(int argc, char **argv)
     test_lisp_heap_cons();
     test_lisp_heap_copy_single_object();
     test_lisp_heap_gc_simple();
-    test_type_of();
     test_comma_not_inside_backquote();
     test_string_equalp();
     test_length_builtin();

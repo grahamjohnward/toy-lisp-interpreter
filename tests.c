@@ -875,18 +875,6 @@ static void test_lisp_heap_gc_simple()
     free_interpreter();
 }
 
-static void test_vector_builtins()
-{
-    START_OF_TEST("vector_builtins");
-    test_eval_helper("(let ((x (make-vector 4))) (set-svref x 3 'frob) (set-svref x 2 14) (cons x (cons (svref x 3) (cons (svref x 2)))))", "(#(nil nil 14 frob) frob 14)");
-}
-
-static void test_non_symbol_in_function_position()
-{
-    START_OF_TEST("non_symbol_in_function_position");
-    test_eval_helper("(condition-case e (eval '(2 2)) (bad-expression e))", "(bad-expression 2 2)");
-}
-
 static void test_type_of()
 {
     START_OF_TEST("type_of");
@@ -1710,8 +1698,6 @@ int main(int argc, char **argv)
     test_lisp_heap_cons();
     test_lisp_heap_copy_single_object();
     test_lisp_heap_gc_simple();
-    test_vector_builtins();
-    test_non_symbol_in_function_position();
     test_type_of();
     test_comma_not_inside_backquote();
     test_string_equalp();

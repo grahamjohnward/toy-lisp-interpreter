@@ -160,3 +160,7 @@ t
 
 ;; lambda implicit progn
 (funcall (function (lambda (a b) (set 'a 12) (set 'b 14) (cons a b))) 3 4)
+
+(let ((x (make-vector 4))) (set-svref x 3 'frob) (set-svref x 2 14) (cons x (cons (svref x 3) (cons (svref x 2) nil))))
+
+(condition-case e (eval '(2 2)) (bad-expression e))

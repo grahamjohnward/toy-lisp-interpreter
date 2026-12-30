@@ -218,3 +218,5 @@ frob
 (eval-when :compile-toplevel (progn (let ((result (set-symbol-function 'mymacro (function (lambda (a b) (block mymacro (bar a) (bar b))))))) (putprop 'mymacro 'macro 't) result)))
 ; (macroexpand-all '(condition-case e (ooh 3) (ohno (aah 9)) (didnt-happen e)))
 (condition-case e (bar 3) ((ohno (bar 9)) (didnt-happen e)))
+; (funcall (function (lambda (a b) (set 'a 12) (set 'b 14) (cons a b))) 3 4)
+(12 . 14)

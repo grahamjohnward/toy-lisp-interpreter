@@ -837,12 +837,6 @@ static void define_defmacro()
     ignored = test_eval_string_helper(defmacro_str);
 }
 
-static void test_lambda_implicit_progn()
-{
-    START_OF_TEST("lambda_implicit_progn");
-    test_eval_helper("(funcall (function (lambda (a b) (set 'a 12) (set 'b 14) (cons a b))) 3 4)", "(12 . 14)");
-}
-
 static void test_lisp_heap_cons()
 {
     START_OF_TEST("lisp_heap_cons");
@@ -1713,7 +1707,6 @@ int main(int argc, char **argv)
     test_parse_function_pointer();
     test_print_function_pointer();
     test_call_function_pointer();
-    test_lambda_implicit_progn();
     test_lisp_heap_cons();
     test_lisp_heap_copy_single_object();
     test_lisp_heap_gc_simple();

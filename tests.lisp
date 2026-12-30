@@ -157,3 +157,6 @@ t
 (macroexpand-all '(let ((a 14) (b (ooh y))) (ooh b)))
 (macroexpand-all '(defmacro mymacro (a b) (ooh a) (aah b)))
 (macroexpand-all '(condition-case e (ooh 3) (ohno (aah 9)) (didnt-happen e)))
+
+;; lambda implicit progn
+(funcall (function (lambda (a b) (set 'a 12) (set 'b 14) (cons a b))) 3 4)

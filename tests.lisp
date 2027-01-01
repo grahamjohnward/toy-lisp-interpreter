@@ -165,3 +165,16 @@ t
 
 (condition-case e (eval '(2 2)) (bad-expression e))
 (condition-case e (eval ',foo) (runtime-error e))
+
+(string-equal-p "foo" "foo")
+(string-equal-p "foo" "bar")
+
+(length '(a b c))
+(length #(1 2 3 4 5))
+(length #( ))
+(length nil)
+
+;; Empty vector tests
+(type-of #())
+(length #())
+#()

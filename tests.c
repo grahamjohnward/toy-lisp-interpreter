@@ -875,30 +875,6 @@ static void test_lisp_heap_gc_simple()
     free_interpreter();
 }
 
-static void test_string_equalp()
-{
-    START_OF_TEST("string_equalp");
-    test_eval_helper("(string-equal-p \"foo\" \"foo\")", "t");
-    test_eval_helper("(string-equal-p \"foo\" \"bar\")", "nil");
-}
-
-static void test_length_builtin()
-{
-    START_OF_TEST("length_builtin");
-    test_eval_helper("(length '(a b c))", "3");
-    test_eval_helper("(length #(1 2 3 4 5))", "5");
-    test_eval_helper("(length #( ))", "0");
-    test_eval_helper("(length nil)", "0");
-}
-
-static void test_parse_empty_vector()
-{
-    START_OF_TEST("parse_empty_vector");
-    test_eval_helper("(type-of #())", "vector");
-    test_eval_helper("(length #())", "0");
-    test_eval_helper("#()", "#()");
-}
-
 static void test_quasiquote_bug()
 {
     START_OF_TEST("quasiquote_bug");
@@ -1682,9 +1658,6 @@ int main(int argc, char **argv)
     test_lisp_heap_cons();
     test_lisp_heap_copy_single_object();
     test_lisp_heap_gc_simple();
-    test_string_equalp();
-    test_length_builtin();
-    test_parse_empty_vector();
     test_quasiquote_bug();
     test_apply();
     test_parse_function();

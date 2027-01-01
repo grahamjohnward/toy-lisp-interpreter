@@ -226,3 +226,21 @@ frob
 (bad-expression 2 2)
 ; (condition-case e (eval ',foo) (runtime-error e))
 (runtime-error . comma-not-inside-backquote)
+; (string-equal-p "foo" "foo")
+t
+; (string-equal-p "foo" "bar")
+nil
+; (length '(a b c))
+3
+; (length #(1 2 3 4 5))
+5
+; (length #())
+0
+; (length nil)
+0
+; (type-of #())
+vector
+; (length #())
+0
+; #()
+#()

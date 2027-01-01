@@ -875,12 +875,6 @@ static void test_lisp_heap_gc_simple()
     free_interpreter();
 }
 
-static void test_comma_not_inside_backquote()
-{
-    START_OF_TEST("comma_not_inside_backquote");
-    test_eval_helper("(condition-case e (eval ',foo) (runtime-error e))", "(runtime-error . comma-not-inside-backquote)");
-}
-
 static void test_string_equalp()
 {
     START_OF_TEST("string_equalp");
@@ -1688,7 +1682,6 @@ int main(int argc, char **argv)
     test_lisp_heap_cons();
     test_lisp_heap_copy_single_object();
     test_lisp_heap_gc_simple();
-    test_comma_not_inside_backquote();
     test_string_equalp();
     test_length_builtin();
     test_parse_empty_vector();

@@ -197,7 +197,7 @@ aah
 ; (defmacro prog1- (&body forms) (let ((first (car forms)) (result (gensym))) `(progn (let ((,result ,first)) ,@(cdr forms) ,result))))
 prog1-
 ; (macroexpand-all '`(foobar ,(prog1- (a) (b) (c))))
-(cons 'foobar (cons (progn (let ((g47 (a))) (b) (c) g47)) 'nil))
+`(foobar ,(progn (let ((g47 (a))) (b) (c) g47)))
 ; (macroexpand-all '(if nil 'ooh (ooh (frob))))
 (if nil 'ooh (bar (frob)))
 ; (macroexpand-all '(progn (ooh (frob)) (aah (hello))))
@@ -224,3 +224,5 @@ frob
 (#(nil nil 14 frob) frob 14)
 ; (condition-case e (eval '(2 2)) (bad-expression e))
 (bad-expression 2 2)
+; (condition-case e (eval ',foo) (runtime-error e))
+(runtime-error . comma-not-inside-backquote)

@@ -236,10 +236,11 @@
 	       ((consp expr)
 		(cond ((eq (car expr) %unquote)
 		       (progn
-			 (print (list :bad expr))
-			 (assert (eq :bog :boo))))	;error
+                         (raise 'runtime-error 'comma-not-inside-backquote)))
 		      ((eq (car expr) %quasiquote)
 		       (convert-quasiquote (cadr expr) (+ 1 depth)))
+                      ((eq (car expr) 'quote)
+                       expr)
 		      (t (cons (convert-quasiquote (car expr) depth)
 			       (convert-quasiquote (cdr expr) depth)))))
 	       ((symbolp expr)
